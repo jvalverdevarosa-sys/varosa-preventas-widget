@@ -987,7 +987,7 @@ const PLANTILLAS_INFO = {
 };
 const PLANTILLAS = Object.keys(PLANTILLAS_INFO);
 // Estados asignables manualmente (validados también en el servidor)
-const ESTADOS_LISTA = ['NO_CONTACTADO', 'CONTACTADO', 'PIDIO', 'COTIZADO', 'NO_NECESITA', 'CONFIRMADO', 'BLOQUEADO POR CXC'];
+const ESTADOS_LISTA = ['NO_CONTACTADO', 'CONTACTADO', 'SIN_RESPUESTA', 'PIDIO', 'COTIZADO', 'NO_NECESITA', 'CONFIRMADO', 'BLOQUEADO POR CXC', 'N/A'];
 
 // ===== USUARIO (desde URL parameter, lo inyecta la página de Creator) =====
 const URL_PARAMS = new URLSearchParams(window.location.search);
@@ -997,11 +997,13 @@ const USUARIO_ACTUAL = (URL_PARAMS.get('usuario') || URL_PARAMS.get('user') || '
 const ESTADOS_CFG = {
   'NO_CONTACTADO':     { label: 'No contactado', bg: '#fff5f5', color: '#d32f2f' },
   'CONTACTADO':        { label: 'Contactado',    bg: '#fff8e1', color: '#f9a825' },
+  'SIN_RESPUESTA':     { label: 'Sin respuesta', bg: '#eceff1', color: '#455a64' },
   'PIDIO':             { label: 'Pidi\u00f3',    bg: '#e8f5e9', color: '#2e7d32' },
   'COTIZADO':          { label: 'Cotizado',      bg: '#e3f2fd', color: '#1565c0' },
   'NO_NECESITA':       { label: 'No necesita',   bg: '#f3e5f5', color: '#7b1fa2' },
   'CONFIRMADO':        { label: 'Confirmado',    bg: '#e0f2f1', color: '#00695c' },
-  'BLOQUEADO POR CXC': { label: 'Bloq. CxC',     bg: '#fee2e2', color: '#7f1d1d' }
+  'BLOQUEADO POR CXC': { label: 'Bloq. CxC',     bg: '#fee2e2', color: '#7f1d1d' },
+  'N/A':               { label: 'No aplica',     bg: '#f5f5f5', color: '#616161' }
 };
 const COBRO_CFG = {
   'PENDIENTE':         { label: 'Sin gestionar', bg: '#f5f5f5', color: '#757575' },
